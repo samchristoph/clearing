@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Clearing fog map</title>
-<meta name="claude:search" content="Clearing is an exploration map app. The whole world starts under fog, and the fog clears along every path a person records, imports, or paints. It has a globe, live GPS recording, a journal of journeys, levels, badges, country progress, a time machine, and backups. Pale mist or dark dusk over a teal and sand map. Similar to fog of war travel tracker apps.">
+<title>Multisect</title>
+<meta name="claude:search" content="Multisect is a personal world map covered in fog. Markers, paths, and hand-drawn boundaries clear the fog to any distance a person chooses, from 100 metres to 1,000 kilometres. It has a globe, groups, live recording, a time machine, and data views such as heat, hexagons, countries, distance bands, and territories. Pale mist or dark dusk over a teal and sand map. Similar to fog of war travel tracker apps.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Clearing">
+<meta name="apple-mobile-web-app-title" content="Multisect">
 <meta name="theme-color" content="#12474a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -29,7 +29,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 #map{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#2b6f78 0,#12383f 42%,#0a1d25 78%)}
 :root.night #map{background:radial-gradient(circle at 50% 42%,#4a3a5c 0,#221a30 42%,#0c0912 78%)}
-.maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-bottom-left{bottom:calc(96px + var(--sb));left:2px;max-width:calc(100% - 80px)}.busy .maplibregl-ctrl-bottom-left{bottom:calc(254px + var(--sb))}
+.maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-bottom-left{bottom:calc(96px + var(--sb));left:2px;max-width:calc(100% - 80px)}.busy .maplibregl-ctrl-bottom-left{bottom:calc(var(--pb,254px) + 4px)}
 .scrim{position:absolute;inset:0 0 auto;height:calc(var(--st) + 60px);background:linear-gradient(#0c2c30c9,#0c2c3000);pointer-events:none}
 
 .top{position:absolute;top:calc(var(--st) + 10px);left:12px;right:12px;display:flex;gap:10px;pointer-events:none}.top>*{pointer-events:auto}
@@ -39,7 +39,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ring{width:42px;height:42px;flex:none;position:relative;display:grid;place-items:center;font-weight:800;font-size:16px}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .rb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
 .side{position:absolute;right:12px;bottom:calc(112px + var(--sb));display:grid;gap:10px;transition:bottom .25s}
-.busy .side{bottom:calc(270px + var(--sb))}
+.busy .side{bottom:calc(var(--pb,270px) + 14px)}
 .rb.on{background:var(--sea);color:var(--card)}
 
 .dock{position:absolute;left:12px;right:12px;bottom:calc(max(var(--sb),12px) + 2px);height:68px;border-radius:34px;display:grid;grid-template-columns:1fr 1fr 84px 1fr 1fr;align-items:center;max-width:520px;margin:auto}
@@ -63,7 +63,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--go);margin:0;touch-a
 #cursor{position:absolute;border-radius:50%;border:2px solid var(--go);background:#ff7f5c30;pointer-events:none;transform:translate(-50%,-50%)}
 
 .sheet{position:absolute;left:0;right:0;bottom:0;max-height:min(86%,760px);background:var(--card);border-radius:30px 30px 0 0;box-shadow:0 -10px 40px #0a1d2550;display:flex;flex-direction:column;max-width:560px;margin:auto;transform:translateY(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.85,.3,1),visibility 0s .32s;z-index:20}
-.sheet.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.85,.3,1)}
+.sheet.half{max-height:min(58%,560px)}.sheet.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.85,.3,1)}
 .sheet header{padding:10px 20px 10px;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;touch-action:none;flex:none}
 .sheet header::before{content:"";grid-column:1/-1;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
 .sheet h2{margin:0;font-size:26px;line-height:1.1}.sheet header button{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
@@ -82,11 +82,11 @@ input[type=range]{width:100%;height:32px;accent-color:var(--go);margin:0;touch-a
 .item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{color:var(--dim);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:54px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}.set small{grid-column:1/-1;font-weight:400;color:var(--dim);font-size:14px}.set .seg,.set input[type=range]{grid-column:1/-1}
 .sw{appearance:none;-webkit-appearance:none;width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;margin:0;transition:background .2s}.sw::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s;box-shadow:0 2px 5px #0004}.sw:checked{background:var(--sea)}.sw:checked::after{left:25px}
-select,.in{min-height:46px;border-radius:16px;border:0;background:var(--soft);padding:0 14px;width:100%;font-size:16px}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%)!important;background-size:7px 7px!important;background-position:calc(100% - 23px) 55%,calc(100% - 16px) 55%!important;background-repeat:no-repeat!important;padding-right:38px!important}select,.in{min-height:46px;border-radius:16px;border:0;background:var(--soft);padding:0 14px;width:100%;font-size:16px}
 .styles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}.styles button{font-weight:600;font-size:14px;text-align:center}.styles i{display:block;height:74px;border-radius:18px;margin-bottom:6px;border:3px solid transparent;background-clip:padding-box}.styles .on i{outline:3px solid var(--go)}
 .empty{text-align:center;padding:26px 10px;color:var(--dim)}.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:6px}
 
-#toast{position:absolute;top:calc(var(--st) + 74px);left:16px;right:16px;max-width:460px;margin:auto;display:grid;gap:8px;pointer-events:none;z-index:40}
+#toast{position:absolute;top:calc(var(--st) + 122px);left:16px;right:16px;max-width:460px;margin:auto;display:grid;gap:8px;pointer-events:none;z-index:40}
 #toast div{background:var(--ink);color:var(--card);padding:12px 16px;border-radius:20px;font-weight:600;display:flex;gap:12px;align-items:center;animation:pop .35s cubic-bezier(.2,1.4,.4,1);pointer-events:auto}#toast button{margin-left:auto;text-decoration:underline;min-height:32px}
 @keyframes pop{from{transform:translateY(-14px) scale(.95);opacity:0}}
 #pocket{position:fixed;inset:0;background:#000;color:#8f8a99;z-index:60;display:grid;place-content:center;text-align:center;gap:8px;touch-action:none}#pocket b{font-size:52px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;color:#c9c4d3}#pocket button{margin:34px auto 0;width:150px;height:150px;border-radius:50%;border:2px solid #4b4657;background:conic-gradient(#ff7f5c var(--p,0%),transparent 0);-webkit-user-select:none}#pocket button span{display:grid;place-items:center;width:130px;height:130px;margin:auto;border-radius:50%;background:#000}
@@ -95,6 +95,18 @@ select,.in{min-height:46px;border-radius:16px;border:0;background:var(--soft);pa
 .welcome{margin:0 -20px;height:190px;background:#dfe1ec;overflow:hidden}.welcome svg{width:100%;height:100%;display:block}
 ol{padding-left:22px;margin:10px 0}ol li{margin:8px 0}
 #boot{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--bg);z-index:50;transition:opacity .5s}#boot b{font-size:34px}#boot.gone{opacity:0;pointer-events:none}
+
+.chips{position:absolute;top:calc(var(--st) + 70px);left:0;right:0;display:flex;gap:8px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:44px;padding:0 15px;border-radius:22px;background:var(--card);font-weight:700;font-size:15px;box-shadow:0 4px 14px #0a1d2530;display:flex;align-items:center;gap:7px}.chips button.on{background:var(--ink);color:var(--card)}.chips svg.i{width:19px;height:19px}
+#legend{position:absolute;top:calc(var(--st) + 124px);left:12px;background:var(--card);border-radius:18px;padding:10px 14px;font-size:13px;max-width:210px;box-shadow:0 4px 14px #0a1d2530}#legend b{display:block;font-size:14px;margin-bottom:5px}#legend div{display:flex;align-items:center;gap:8px;line-height:1.6}#legend i{width:18px;height:12px;border-radius:4px;flex:none}#legend .g{height:12px;border-radius:6px;margin-bottom:2px}#legend .ends{justify-content:space-between}
+.edit .tools{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:0 14px;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}.tools button{flex:1 0 66px;min-height:56px;border-radius:18px;font-size:13px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:2px;background:var(--soft)}.tools button.on{background:var(--go);color:var(--on)}.tools svg.i{width:22px;height:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grid button{border-radius:20px;background:var(--soft);padding:12px 6px;font-weight:600;font-size:14px;display:grid;justify-items:center;gap:5px;min-height:76px;align-content:center;text-align:center;line-height:1.2}.grid button.on{background:var(--sea);color:var(--card)}
+.dot{width:16px;height:16px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1px #0a1d2540;display:inline-block;flex:none}
+.sw8{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.sw8 button{width:44px;height:44px;border-radius:50%;border:4px solid var(--card)}.sw8 button.on{box-shadow:0 0 0 3px var(--ink)}
+textarea.in{padding:12px 14px;min-height:84px;resize:none;display:block}.lab{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+.fact{display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 12px;font-size:15px}.fact>*{padding:8px 0;border-bottom:1px solid var(--line)}.fact span:nth-child(odd){color:var(--dim)}
+.ramps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ramps button{font-size:13px;font-weight:600}.ramps i{display:block;height:40px;border-radius:14px;margin-bottom:5px}.ramps .on i{outline:3px solid var(--go);outline-offset:2px}
+.reach b{font-size:24px;font-variant-numeric:tabular-nums}.reach label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;font-weight:600}.reach input{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -107,14 +119,17 @@ ol{padding-left:22px;margin:10px 0}ol li{margin:8px 0}
   <button class="pill rb" data-act="search" aria-label="Search places"><svg class="i"><use href="#search"/></svg></button>
   <button class="pill rb" data-act="layers" aria-label="Map appearance"><svg class="i"><use href="#layers"/></svg></button>
 </div>
+<div class="chips" id="chips" role="group" aria-label="Data view"></div>
+<div id="legend" hidden></div>
 <div class="side" id="side">
+  <button class="pill rb" data-act="reach" id="reachB" aria-label="Change the clearing distance"><svg class="i"><use href="#radius"/></svg></button>
   <button class="pill rb" data-act="globe" aria-label="Show the whole globe"><svg class="i"><use href="#globe"/></svg></button>
   <button class="pill rb" data-act="locate" id="locate" aria-label="Go to my location"><svg class="i"><use href="#arrow"/></svg></button>
 </div>
 
 <nav class="pill dock" id="dock">
-  <button data-act="journal"><svg class="i"><use href="#book"/></svg>Journal</button>
-  <button data-act="edit"><svg class="i"><use href="#brush"/></svg>Edit</button>
+  <button data-act="places"><svg class="i"><use href="#pin"/></svg>Places</button>
+  <button data-act="draw"><svg class="i"><use href="#shape"/></svg>Draw</button>
   <button class="rec" data-act="rec" id="rec"><svg class="i"><use href="#walk"/></svg>Explore</button>
   <button data-act="time"><svg class="i"><use href="#clock"/></svg>Time</button>
   <button data-act="more"><svg class="i"><use href="#more"/></svg>More</button>
@@ -126,11 +141,18 @@ ol{padding-left:22px;margin:10px 0}ol li{margin:8px 0}
   <div class="row"><button class="btn w" data-act="pause" id="pause">Pause</button><button class="btn w" data-act="pocket">Pocket mode</button><button class="btn p w" data-act="stop">Finish</button></div>
 </section>
 
-<section class="pill edit" id="edit" hidden aria-label="Edit the map">
-  <div class="seg" id="tools"></div>
-  <label class="sl" id="sizeRow">Width<input type="range" id="size" min="0" max="100"><output id="sizeOut"></output></label>
-  <p class="note" id="editNote" style="margin:0"></p>
-  <div class="row"><button class="btn w" data-act="undo" id="undo"><svg class="i"><use href="#back"/></svg>Undo</button><button class="btn p w" data-act="editDone" id="editDone">Done</button></div>
+<section class="pill edit" id="draw" hidden aria-label="Draw on the map">
+  <div class="tools" id="tools"></div>
+  <div class="seg" id="kind"></div>
+  <p class="note" id="drawNote" style="margin:0"></p>
+  <div class="row"><button class="btn w" data-act="undo" id="undoB"><svg class="i"><use href="#back"/></svg>Undo</button><button class="btn p w" data-act="drawDone" id="drawDone">Done</button></div>
+</section>
+
+<section class="pill edit reach" id="reach" hidden aria-label="Clearing distance">
+  <label for="rPin">Around markers<b id="rPinO"></b><input type="range" id="rPin" min="0" max="100" step="0.5"></label>
+  <label for="rPath">Around me and my paths<b id="rPathO"></b><input type="range" id="rPath" min="0" max="100" step="0.5"></label>
+  <label for="rFade">Fading edge<b id="rFadeO"></b><input type="range" id="rFade" min="0" max="100" step="5"></label>
+  <div class="row"><span class="note" style="flex:1;margin:0" id="rNote"></span><button class="btn p" data-act="panelDone">Done</button></div>
 </section>
 
 <section class="pill edit" id="time" hidden aria-label="Time machine">
@@ -144,9 +166,19 @@ ol{padding-left:22px;margin:10px 0}ol li{margin:8px 0}
 <div id="toast" aria-live="polite"></div>
 <div id="pocket" hidden><span id="pN">Recording</span><b id="pD">0.00 km</b><span id="pT">0:00</span><button id="pB"><span>Hold to unlock</span></button></div>
 <input type="file" id="file" multiple hidden>
-<div id="boot"><b>Clearing</b><span id="bootN">Opening your map</span></div>
+<div id="boot"><b>Multisect</b><span id="bootN">Opening your map</span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21c-4-5-6.500-8-6.500-11.500a6.500 6.500 0 0 1 13 0C18.500 13 16 16 12 21"/><circle cx="12" cy="9.500" r="2.300"/></symbol>
+<symbol id="shape" viewBox="0 0 24 24"><path d="M5.500 7.500 13 5l6 6-3 7.500-9-1z"/><g fill="currentColor"><circle cx="5.500" cy="7.500" r="1.600"/><circle cx="13" cy="5" r="1.600"/><circle cx="19" cy="11" r="1.600"/><circle cx="16" cy="18.500" r="1.600"/><circle cx="7" cy="17.500" r="1.600"/></g></symbol>
+<symbol id="lasso" viewBox="0 0 24 24"><path d="M6 15C2 12 3 6 9 4.500s12 1 12 5.500-6 6.500-11 6c-2 0-4 0-4 2s2 2.500 4 2"/></symbol>
+<symbol id="radius" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12h9M18 9.500l3 2.500-3 2.500"/><circle cx="12" cy="12" r="1.200" fill="currentColor"/></symbol>
+<symbol id="heat" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.500" fill="currentColor"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.500" stroke-dasharray="2 4"/></symbol>
+<symbol id="hex" viewBox="0 0 24 24"><path d="m8.500 3.500 4 2.300v4.600l-4 2.300-4-2.300V5.800zM16.500 8.100l4 2.300V15l-4 2.300-4-2.300v-4.600M8.500 12.700l4 2.300v4.300l-4 2.200-4-2.200V15z"/></symbol>
+<symbol id="band" viewBox="0 0 24 24"><path d="M3 20a17 17 0 0 1 17-17M8 20A12 12 0 0 1 20 8M13 20a7 7 0 0 1 7-7"/><circle cx="19" cy="19" r="1.500" fill="currentColor"/></symbol>
+<symbol id="terr" viewBox="0 0 24 24"><path d="M3.500 4h17v16h-17zM10 4l2 7-8.500 3M12 11l8.500-2M12 11l2 9"/></symbol>
+<symbol id="tag" viewBox="0 0 24 24"><path d="M4 4h8l8.500 8.500-8 8L4 12z"/><circle cx="8.300" cy="8.300" r="1.300" fill="currentColor"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7M6 9.500V20h12V9.500M10 20v-6h4v6"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
 <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3.5 12.500 12 17l8.500-4.500M3.500 16.500 12 21l8.500-4.500"/></symbol>
 <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.800 6 3.800 9s-.8 6-3.800 9c-3-3-3.800-6-3.800-9S9 6 12 3"/></symbol>
@@ -171,7 +203,9 @@ ol{padding-left:22px;margin:10px 0}ol li{margin:8px 0}
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/></symbol>
 </defs></svg>
 <script src="maplibre-gl.js"></script>
-<script src="engine.js"></script>
-<script src="app.js"></script>
+<script src="tz.js"></script>
+<script src="geometry.js"></script>
+<script src="files.js"></script>
+<script src="multisect.js"></script>
 </body>
 </html>
